@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Motors – Dhaka's Premier Motorcycle Dealership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.383.0/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --red: #E8000D;
+    --red-deep: #B0000A;
+    --black: #0A0A0A;
+    --charcoal: #1C1C1E;
+    --gray-mid: #6E6E73;
+    --gray-light: #F2F2F7;
+    --white: #FFFFFF;
+    --border: #E5E5EA;
+    --nav-height: 64px;
+    --nav-cta-h: 38px;
+    --nav-lang-h: 38px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .icon { display: inline-flex; align-items: center; justify-content: center; }
+  .icon svg { width: 1em; height: 1em; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 24px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+    height: var(--nav-height);
+  }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.07); }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 2px; color: var(--black);
+    flex-shrink: 0;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .lang-toggle {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--black); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 9px 14px; border-radius: 100px; border: none; cursor: pointer;
+    transition: transform .2s, background .2s;
+    flex-shrink: 0;
+    min-height: var(--nav-lang-h);
+    height: var(--nav-lang-h);
+    overflow: hidden;
+  }
+  .lang-toggle:active { transform: scale(0.96); background: var(--charcoal); }
+  .lang-toggle .lang-label { font-size: 12px; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--red); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 10px 20px; border-radius: 100px; text-decoration: none;
+    transition: transform .2s, background .2s;
+    flex-shrink: 0;
+    min-height: var(--nav-cta-h);
+    height: var(--nav-cta-h);
+    overflow: hidden;
+  }
+  .nav-cta:active { transform: scale(0.96); background: var(--red-deep); }
+  .hero {
+    min-height: 100svh; padding: 100px 24px 60px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; background: var(--black);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.75) 100%),
+      url('https://images.unsplash.com/photo-1661492638344-753047291161?w=900&q=80') center/cover no-repeat;
+    animation: heroZoom 12s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom { from{transform:scale(1)} to{transform:scale(1.06)} }
+  .hero-badge {
+    position: relative; display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red); color: var(--white);
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 20px; width: fit-content;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge .pulse-dot {
+    width: 6px; height: 6px; background: #fff; border-radius: 50%;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+  .hero h1 {
+    position: relative; font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 18vw, 100px); line-height: .95;
+    color: var(--white); letter-spacing: 2px; animation: fadeUp .7s .1s ease both;
+  }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .hero h1.bn-hero {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 13vw, 80px);
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+  .hero-sub {
+    position: relative; margin-top: 18px; font-size: 15px; font-weight: 300;
+    color: rgba(255,255,255,0.72); line-height: 1.6; max-width: 340px;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-actions {
+    position: relative; display: flex; gap: 12px; flex-wrap: wrap;
+    margin-top: 32px; animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+    padding: 16px 28px; border-radius: 100px; text-decoration: none;
+    transition: transform .2s, background .2s, box-shadow .2s;
+    box-shadow: 0 8px 32px rgba(232,0,13,0.4);
+  }
+  .btn-primary:active { transform: scale(0.96); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 14px;
+    padding: 16px 28px; border-radius: 100px; text-decoration: none;
+    backdrop-filter: blur(10px); transition: background .2s;
+  }
+  .btn-secondary:active { background: rgba(255,255,255,0.2); }
+  .hero-scroll {
+    position: relative; margin-top: 48px;
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-family: 'Syne', sans-serif; animation: fadeUp .7s .4s ease both;
+  }
+  .scroll-line { width: 40px; height: 1px; background: rgba(255,255,255,0.25); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .stats-strip {
+    background: var(--black); padding: 0 24px 40px;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item {
+    padding: 28px 16px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--red); line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.45);
+    text-transform: uppercase; letter-spacing: 1.2px; margin-top: 4px;
+    font-family: 'Syne', sans-serif;
+  }
+  section { padding: 72px 24px; }
+  .section-eyebrow {
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 11vw, 64px);
+    line-height: 1; letter-spacing: 1px; color: var(--black);
+  }
+  .section-body {
+    font-size: 15px; font-weight: 300; color: var(--gray-mid);
+    line-height: 1.7; margin-top: 14px;
+  }
+  .services { background: var(--gray-light); }
+  .services-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .service-card {
+    background: var(--white); border-radius: 20px; padding: 28px 22px;
+    position: relative; overflow: hidden;
+    transition: transform .25s, box-shadow .25s; border: 1px solid var(--border);
+  }
+  .service-card:active { transform: scale(0.97); }
+  .service-card.featured {
+    grid-column: span 2; background: var(--black); border-color: transparent;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--gray-light); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px; color: var(--red); flex-shrink: 0;
+  }
+  .service-icon svg { width: 22px; height: 22px; }
+  .service-card.featured .service-icon {
+    margin-bottom: 0; width: 52px; height: 52px;
+    background: rgba(232,0,13,0.15);
+  }
+  .service-card.featured .service-icon svg { width: 28px; height: 28px; }
+  .service-name { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+  .service-card.featured .service-name { color: var(--white); font-size: 20px; }
+  .service-desc { font-size: 13px; font-weight: 300; color: var(--gray-mid); line-height: 1.5; }
+  .service-card.featured .service-desc { color: rgba(255,255,255,0.5); font-size: 14px; }
+  .service-arrow {
+    position: absolute; bottom: 22px; right: 22px;
+    width: 32px; height: 32px; background: var(--red); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: white;
+  }
+  .service-arrow svg { width: 14px; height: 14px; }
+  .service-card.featured .service-arrow {
+    position: static; flex-shrink: 0; margin-left: auto; background: var(--red);
+  }
+  .listings { background: var(--white); }
+  .listings-filter {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; margin-bottom: 32px;
+  }
+  .filter-btn {
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; padding: 9px 18px;
+    border-radius: 100px; border: 1.5px solid var(--border);
+    background: var(--white); color: var(--gray-mid); cursor: pointer;
+    transition: all .2s; white-space: nowrap;
+  }
+  .filter-btn.active, .filter-btn:active {
+    background: var(--black); border-color: var(--black); color: var(--white);
+  }
+  .bikes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .bike-card {
+    border-radius: 20px; overflow: hidden; border: 1.5px solid var(--border);
+    background: var(--white); transition: transform .2s, box-shadow .2s;
+    position: relative;
+  }
+  .bike-card:active { transform: scale(0.97); }
+  .bike-img-wrap { position: relative; overflow: hidden; }
+  .bike-img-wrap img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+    transition: transform .4s ease;
+  }
+  .bike-card:hover .bike-img-wrap img { transform: scale(1.05); }
+  .bike-badge {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .bike-badge.new { background: #34C759; color: white; }
+  .bike-badge.used { background: var(--charcoal); color: rgba(255,255,255,0.8); }
+  .bike-badge.sold { background: var(--red); color: white; }
+  .bike-info { padding: 14px 16px 18px; }
+  .bike-brand {
+    font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 3px;
+  }
+  .bike-name {
+    font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+    font-size: 14px; font-weight: 700; color: var(--black);
+    line-height: 1.25; margin-bottom: 6px; letter-spacing: 0;
+  }
+  .bike-specs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .bike-spec {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 400; color: var(--gray-mid);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .bike-spec svg { width: 11px; height: 11px; flex-shrink: 0; }
+  .bike-price {
+    font-family: 'Bebas Neue', sans-serif; font-size: 26px;
+    color: var(--black); letter-spacing: .5px; line-height: 1.2;
+  }
+  .bike-price .price-val { font-family: 'Bebas Neue', sans-serif; font-size: 24px; }
+  .bike-price .price-note {
+    font-size: 13px; font-family: 'DM Sans', sans-serif; font-weight: 300;
+    color: var(--gray-mid); margin-left: 4px;
+  }
+  .bike-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 10px; padding: 10px;
+    border-radius: 12px; background: var(--gray-light); border: 1.5px solid var(--border);
+    color: var(--black); font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    text-decoration: none; letter-spacing: .5px;
+    transition: background .2s, color .2s;
+  }
+  .bike-cta:active { background: var(--black); color: var(--white); }
+  .bike-cta svg { width: 13px; height: 13px; }
+  .bike-card.featured-listing { grid-column: span 2; display: flex; flex-direction: column; }
+  .bike-card.featured-listing .bike-img-wrap img { aspect-ratio: 16/7; }
+  .bike-card.featured-listing .bike-name { font-size: 18px; }
+  .bike-card.featured-listing .bike-price { font-size: 32px; }
+  .bike-card.featured-listing .bike-price .price-val { font-size: 32px; }
+  .sold-overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.55);
+    display: flex; align-items: center; justify-content: center; z-index: 3;
+  }
+  .sold-text {
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px;
+    color: white; border: 2px solid white; padding: 4px 16px; border-radius: 4px; opacity: 0.9;
+  }
+  .listings-cta-wrap { margin-top: 28px; text-align: center; }
+  .listings-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 2px solid var(--black); color: var(--black);
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
+    padding: 14px 28px; border-radius: 100px; text-decoration: none;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: background .2s, color .2s;
+  }
+  .listings-cta:active { background: var(--black); color: var(--white); }
+  .listings-cta svg { width: 16px; height: 16px; }
+  .brands { padding: 44px 24px; background: var(--gray-light); overflow: hidden; }
+  .brands-label {
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--gray-mid);
+    text-align: center; margin-bottom: 28px;
+  }
+  .brands-track { display: flex; gap: 32px; animation: scroll 18s linear infinite; width: max-content; }
+  .brand-pill {
+    font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px;
+    color: var(--charcoal); opacity: 0.35; white-space: nowrap; padding: 0 4px;
+  }
+  @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .why { background: var(--white); }
+  .why-list { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .why-item {
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 24px; border-radius: 16px;
+    background: var(--gray-light); border: 1px solid var(--border);
+    transition: border-color .2s;
+  }
+  .why-item:active { border-color: var(--red); }
+  .why-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 36px; line-height: 1;
+    color: var(--red); flex-shrink: 0; width: 44px;
+  }
+  .why-text h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--black); margin-bottom: 5px; }
+  .why-text p { font-size: 13px; font-weight: 300; color: var(--gray-mid); line-height: 1.5; }
+  .trust {
+    background: var(--black); padding: 72px 24px;
+    position: relative; overflow: hidden;
+  }
+  .trust::before {
+    content: '"'; position: absolute; top: -20px; left: 16px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 220px; line-height: 1;
+    color: rgba(255,255,255,0.03); pointer-events: none;
+  }
+  .trust .section-title { color: var(--white); }
+  .trust-cards { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+  .trust-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 24px;
+  }
+  .stars { display: flex; gap: 3px; color: var(--red); margin-bottom: 10px; }
+  .stars svg { width: 14px; height: 14px; fill: var(--red); }
+  .trust-quote { font-size: 14px; font-style: italic; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.65; }
+  .trust-author { margin-top: 14px; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1px; }
+  .contact { background: var(--white); }
+  .contact-cards { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+  .contact-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 22px; border-radius: 16px; text-decoration: none;
+    transition: transform .2s, box-shadow .2s; border: 1.5px solid var(--border);
+  }
+  .contact-card:active { transform: scale(0.97); }
+  .contact-card.primary { background: var(--red); border-color: var(--red); box-shadow: 0 8px 28px rgba(232,0,13,0.25); }
+  .contact-icon {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--gray-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--charcoal);
+  }
+  .contact-icon svg { width: 20px; height: 20px; }
+  .contact-card.primary .contact-icon { background: rgba(255,255,255,0.2); color: white; }
+  .contact-info-label {
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 2px;
+  }
+  .contact-card.primary .contact-info-label { color: rgba(255,255,255,0.6); }
+  .contact-info-val { font-size: 15px; font-weight: 500; color: var(--black); }
+  .contact-card.primary .contact-info-val { color: var(--white); font-weight: 600; }
+  .contact-chev { margin-left: auto; color: var(--gray-mid); }
+  .contact-chev svg { width: 18px; height: 18px; }
+  .contact-card.primary .contact-chev { color: rgba(255,255,255,0.7); }
+  .location-block { margin-top: 24px; border-radius: 20px; overflow: hidden; border: 1.5px solid var(--border); }
+  .location-map-placeholder {
+    height: 180px; background: linear-gradient(135deg, #e8e8ed 0%, #d1d1d6 100%);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    color: var(--gray-mid);
+  }
+  .location-map-placeholder svg { width: 44px; height: 44px; opacity: 0.4; }
+  .location-map-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='60' height='60' fill='none'/%3E%3Cpath d='M0 30h60M30 0v60' stroke='%23ccc' stroke-width='.5'/%3E%3C/svg%3E") repeat;
+  }
+  .location-info { padding: 20px 22px; display: flex; align-items: center; gap: 14px; }
+  .location-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(232,0,13,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--red); }
+  .location-icon svg { width: 20px; height: 20px; }
+  .location-info-text p:first-child { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--black); }
+  .location-info-text p:last-child { font-size: 13px; font-weight: 300; color: var(--gray-mid); margin-top: 2px; }
+  .socials { margin-top: 28px; display: flex; gap: 12px; }
+  .social-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 14px 12px; border-radius: 14px; background: var(--gray-light);
+    border: 1.5px solid var(--border); text-decoration: none;
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    color: var(--charcoal); letter-spacing: .5px; transition: background .2s;
+  }
+  .social-btn:active { background: var(--border); }
+  .social-btn svg { width: 18px; height: 18px; }
+  .always-open-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gray-light); border: 1.5px solid var(--border);
+    border-radius: 100px; padding: 10px 20px;
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    color: var(--gray-mid); letter-spacing: 1px; text-transform: uppercase;
+  }
+  .always-open-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #34C759;
+    box-shadow: 0 0 0 0 rgba(52,199,89,.5); animation: openPulse 2s infinite;
+  }
+  @keyframes openPulse { 0%{box-shadow:0 0 0 0 rgba(52,199,89,.5)} 70%{box-shadow:0 0 0 8px rgba(52,199,89,0)} 100%{box-shadow:0 0 0 0 rgba(52,199,89,0)} }
+  footer { background: var(--black); padding: 40px 24px 36px; text-align: center; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 3px; color: var(--white); margin-bottom: 8px; }
+  .footer-logo span { color: var(--red); }
+  .footer-tagline { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.3); margin-bottom: 24px; }
+  .footer-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 20px 0; }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: .5px; }
+  .fab {
+    position: fixed; bottom: 24px; right: 24px; z-index: 99;
+    width: 60px; height: 60px; border-radius: 50%; background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    animation: fabBounce 2.5s ease-in-out infinite; transition: transform .2s;
+  }
+  .fab:active { transform: scale(0.92); }
+  .fab svg { width: 28px; height: 28px; fill: white; }
+  @keyframes fabBounce { 0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.45)} 50%{box-shadow:0 10px 32px rgba(37,211,102,0.6)} }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  body.lang-bn .section-eyebrow,
+  body.lang-bn .section-title {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-weight: 600; letter-spacing: 0; word-spacing: normal;
+  }
+  body.lang-bn .section-body,
+  body.lang-bn .service-name,
+  body.lang-bn .service-desc,
+  body.lang-bn .bike-name { font-family: 'Hind Siliguri', sans-serif; }
+  body.lang-bn .bike-cta,
+  body.lang-bn .bike-badge,
+  body.lang-bn .filter-btn,
+  body.lang-bn .why-text h3,
+  body.lang-bn .why-text p,
+  body.lang-bn .trust-quote,
+  body.lang-bn .trust-author,
+  body.lang-bn .contact-info-label,
+  body.lang-bn .contact-info-val,
+  body.lang-bn .location-info-text p,
+  body.lang-bn .always-open-badge,
+  body.lang-bn .footer-tagline,
+  body.lang-bn .footer-copy,
+  body.lang-bn .hero-sub,
+  body.lang-bn .hero-badge,
+  body.lang-bn .hero-scroll,
+  body.lang-bn .stat-label,
+  body.lang-bn .brands-label,
+  body.lang-bn .btn-primary,
+  body.lang-bn .btn-secondary,
+  body.lang-bn .nav-cta,
+  body.lang-bn .listings-cta,
+  body.lang-bn .sold-text {
+    font-family: 'Hind Siliguri', sans-serif;
+    letter-spacing: 0; word-spacing: normal;
+  }
+  .stat-num, .why-num { font-family: 'Bebas Neue', sans-serif !important; }
+  body.lang-bn .bike-price .price-val {
+    font-family: 'Hind Siliguri', sans-serif; font-weight: 700; font-size: 24px;
+  }
+  body.lang-bn .bike-card.featured-listing .bike-price .price-val { font-size: 28px; }
+  body.lang-bn .bike-price .price-note { font-family: 'Hind Siliguri', sans-serif; }
+  .bike-spec, .bike-spec span { font-family: 'DM Sans', sans-serif !important; }
+  body.lang-bn .lang-toggle,
+  body.lang-bn .nav-cta {
+    font-family: 'Hind Siliguri', sans-serif; font-weight: 600; letter-spacing: 0;
+  }
+  @media (max-width: 360px) {
+    .bikes-grid { grid-template-columns: 1fr; }
+    .bike-card.featured-listing { grid-column: span 1; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card.featured { grid-column: span 1; flex-direction: column; }
+    .nav-right { gap: 6px; }
+    .lang-toggle { padding: 8px 10px; font-size: 10px; }
+    .nav-cta { padding: 9px 14px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">GRAND <span>MOTORS</span></div>
+  <div class="nav-right">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()" aria-label="Switch language">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span class="lang-label" id="langLabel">BN</span>
+    </button>
+    <a href="tel:+8801866164188" class="nav-cta">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.49 2 2 0 0 1 3.59 1.28h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6 6l.82-.82a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.28 16.92z"/></svg>
+      <span data-en="Call Now" data-bn="কল করুন">Call Now</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">
+    <div class="pulse-dot"></div>
+    <span data-en="Dhaka's #1 CBU Dealership" data-bn="ঢাকার #১ CBU শোরুম">Dhaka's #1 CBU Dealership</span>
+  </div>
+  <h1 id="heroTitle">RIDE<br><em>YOUR</em><br>DREAM.</h1>
+  <p class="hero-sub" data-en="Importer, Supplier &amp; Retailer of Brand New premium motorbikes in CBU condition — Mogbazar, Dhaka." data-bn="ব্র্যান্ড নিউ প্রিমিয়াম মোটরবাইকের আমদানিকারক, সরবরাহকারী ও খুচরা বিক্রেতা — মগবাজার, ঢাকা।">Importer, Supplier &amp; Retailer of Brand New premium motorbikes in CBU condition — Mogbazar, Dhaka.</p>
+  <div class="hero-actions">
+    <a href="tel:+8801866164188" class="btn-primary">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.49 2 2 0 0 1 3.59 1.28h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6 6l.82-.82a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.28 16.92z"/></svg>
+      <span data-en="Call Us" data-bn="কল করুন">Call Us</span>
+    </a>
+    <a href="https://wa.me/8801866164188" target="_blank" class="btn-secondary">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span data-en="WhatsApp" data-bn="হোয়াটসঅ্যাপ">WhatsApp</span>
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-en="Scroll to explore" data-bn="নিচে দেখুন">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip reveal">
+  <div class="stat-item">
+    <div class="stat-num">13K</div>
+    <div class="stat-label" data-en="Followers" data-bn="ফলোয়ার">Followers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label" data-en="CBU Condition" data-bn="CBU কন্ডিশন">CBU Condition</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label" data-en="Open" data-bn="খোলা">Open</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services reveal" id="services">
+  <div class="section-eyebrow" data-en="What We Offer" data-bn="আমাদের সেবাসমূহ">What We Offer</div>
+  <div class="section-title" data-en="OUR SERVICES" data-bn="আমাদের সেবা">OUR SERVICES</div>
+  <p class="section-body" data-en="Everything a motorcycle enthusiast needs — under one roof in Mogbazar, Dhaka." data-bn="মোটরসাইকেলপ্রেমীদের সব প্রয়োজন এক ছাদের নিচে — মগবাজার, ঢাকায়।">Everything a motorcycle enthusiast needs — under one roof in Mogbazar, Dhaka.</p>
+  <div class="services-grid">
+    <div class="service-card featured">
+      <div class="service-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M8 17.5h7"/><path d="m3 10.5 2-5h9l3 5"/><path d="M17 10.5h2l2 4"/><path d="m12 5.5 1 5"/></svg>
+      </div>
+      <div>
+        <div class="service-name" data-en="Import &amp; Supply" data-bn="আমদানি ও সরবরাহ">Import &amp; Supply</div>
+        <div class="service-desc" data-en="Brand new premium motorbikes imported in CBU condition — straight from the factory." data-bn="CBU কন্ডিশনে আমদানি করা ব্র্যান্ড নিউ প্রিমিয়াম মোটরবাইক — সরাসরি কারখানা থেকে।">Brand new premium motorbikes imported in CBU condition — straight from the factory.</div>
+      </div>
+      <a href="tel:+8801866164188" class="service-arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div class="service-name" data-en="Brand New Bikes" data-bn="ব্র্যান্ড নিউ বাইক">Brand New Bikes</div>
+      <div class="service-desc" data-en="Premium CBU-condition motorcycles ready for immediate purchase." data-bn="তাৎক্ষণিক কেনার জন্য প্রস্তুত প্রিমিয়াম CBU কন্ডিশন মোটরসাইকেল।">Premium CBU-condition motorcycles ready for immediate purchase.</div>
+      <div class="service-arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-4 0-7 2.5-7 6v2l-1 2v2h2v2h12v-2h2v-2l-1-2V8c0-3.5-3-6-7-6z"/><path d="M9 18v1a3 3 0 0 0 6 0v-1"/></svg>
+      </div>
+      <div class="service-name" data-en="Helmets &amp; Gear" data-bn="হেলমেট ও গিয়ার">Helmets &amp; Gear</div>
+      <div class="service-desc" data-en="Safety-certified helmets and riding gear in all styles &amp; sizes." data-bn="সব স্টাইল ও সাইজে নিরাপত্তা সার্টিফাইড হেলমেট ও রাইডিং গিয়ার।">Safety-certified helmets and riding gear in all styles &amp; sizes.</div>
+      <div class="service-arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <div class="service-name" data-en="Repair &amp; Service" data-bn="মেরামত ও সার্ভিস">Repair &amp; Service</div>
+      <div class="service-desc" data-en="Expert motorcycle repair &amp; servicing centre by trained technicians." data-bn="প্রশিক্ষিত টেকনিশিয়ান দ্বারা মোটরসাইকেল মেরামত ও সার্ভিসিং।">Expert motorcycle repair &amp; servicing centre by trained technicians.</div>
+      <div class="service-arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <div class="service-name" data-en="Genuine Parts" data-bn="আসল যন্ত্রাংশ">Genuine Parts</div>
+      <div class="service-desc" data-en="Genuine parts &amp; accessories for all major brands." data-bn="সব প্রধান ব্র্যান্ডের আসল যন্ত্রাংশ ও আনুষঙ্গিক।">Genuine parts &amp; accessories for all major brands.</div>
+      <div class="service-arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIKE LISTINGS -->
+<section class="listings reveal" id="listings">
+  <div class="section-eyebrow" data-en="Available Now" data-bn="এখন পাওয়া যাচ্ছে">Available Now</div>
+  <div class="section-title" data-en="BIKE LISTINGS" data-bn="বাইক তালিকা">BIKE LISTINGS</div>
+  <p class="section-body" data-en="Fresh stock — brand new CBU-condition bikes ready to ride." data-bn="তাজা স্টক — ব্র্যান্ড নিউ CBU কন্ডিশন বাইক রাইডের জন্য প্রস্তুত।">Fresh stock — brand new CBU-condition bikes ready to ride.</p>
+  <div class="listings-filter">
+    <button class="filter-btn active" onclick="filterBikes('all', this)">
+      <span data-en="All Bikes" data-bn="সব বাইক">All Bikes</span>
+    </button>
+    <button class="filter-btn" onclick="filterBikes('new', this)">
+      <span data-en="New" data-bn="নতুন">New</span>
+    </button>
+    <button class="filter-btn" onclick="filterBikes('used', this)">
+      <span data-en="Used" data-bn="পুরাতন">Used</span>
+    </button>
+  </div>
+  <div class="bikes-grid" id="bikesGrid">
+    <div class="bike-card featured-listing" data-cat="new">
+      <div class="bike-img-wrap">
+        <span class="bike-badge new" data-en="New Arrival" data-bn="নতুন আগমন">New Arrival</span>
+        <img src="https://admin.sawaribd.com/storage/product_image/DUUyJxcITWLkWRmp4UPAHllTFTzTaJRarqi7fA3G.jpg" alt="Yamaha R15 V4" loading="lazy">
+      </div>
+      <div class="bike-info">
+        <div class="bike-brand">Yamaha</div>
+        <div class="bike-name" data-en="R15 V4 — Racing Blue" data-bn="R15 V4 — রেসিং ব্লু">R15 V4 — Racing Blue</div>
+        <div class="bike-specs">
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6v6l4 2"/></svg>
+            155cc
+          </span>
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2024 Model
+          </span>
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-en="Full Warranty" data-bn="Full Warranty">Full Warranty</span>
+          </span>
+        </div>
+        <div class="bike-price">
+          <span class="price-val" data-en="BDT 2,85,000" data-bn="৳ 2,85,000">৳ 2,85,000</span>
+          <span class="price-note" data-en="negotiable" data-bn="দরযোগ্য">negotiable</span>
+        </div>
+        <a href="https://wa.me/8801866164188?text=I'm interested in Yamaha R15 V4" target="_blank" class="bike-cta">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-en="Enquire on WhatsApp" data-bn="হোয়াটসঅ্যাপে জিজ্ঞেস করুন">Enquire on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+    <div class="bike-card" data-cat="used">
+      <div class="bike-img-wrap">
+        <span class="bike-badge used" data-en="Used" data-bn="পুরাতন">Used</span>
+        <img src="https://admin.sawaribd.com/storage/product_image/WjepfJCVW9HvJQp4mE4E53E9IFjmcOY0Vr24PzFp.jpg" loading="lazy">
+      </div>
+      <div class="bike-info">
+        <div class="bike-brand">Honda</div>
+        <div class="bike-name">CB Hornet 160R</div>
+        <div class="bike-specs">
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6v6l4 2"/></svg>
+            160cc
+          </span>
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2022
+          </span>
+        </div>
+        <div class="bike-price">
+          <span class="price-val" data-en="BDT 1,45,000" data-bn="৳ 1,45,000">৳ 1,45,000</span>
+          <span class="price-note" data-en="negotiable" data-bn="দরযোগ্য">negotiable</span>
+        </div>
+        <a href="https://wa.me/8801866164188?text=I'm interested in Honda CB Hornet 160R" target="_blank" class="bike-cta">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-en="Enquire" data-bn="জিজ্ঞেস করুন">Enquire</span>
+        </a>
+      </div>
+    </div>
+    <div class="bike-card" data-cat="new">
+      <div class="bike-img-wrap">
+        <span class="bike-badge new" data-en="New" data-bn="নতুন">New</span>
+        <img src="https://admin.sawaribd.com/storage/product_image/KL9ASCsmMfenHHNTLalTtWdwBSmqK77AR02TbxVx.jpg" alt="Bajaj Pulsar NS200" loading="lazy">
+      </div>
+      <div class="bike-info">
+        <div class="bike-brand">Bajaj</div>
+        <div class="bike-name">Pulsar NS200</div>
+        <div class="bike-specs">
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6v6l4 2"/></svg>
+            200cc
+          </span>
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2024
+          </span>
+        </div>
+        <div class="bike-price">
+          <span class="price-val" data-en="BDT 2,15,000" data-bn="৳ 2,15,000">৳ 2,15,000</span>
+          <span class="price-note" data-en="negotiable" data-bn="দরযোগ্য">negotiable</span>
+        </div>
+        <a href="https://wa.me/8801866164188?text=I'm interested in Bajaj Pulsar NS200" target="_blank" class="bike-cta">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-en="Enquire" data-bn="জিজ্ঞেস করুন">Enquire</span>
+        </a>
+      </div>
+    </div>
+    <div class="bike-card" data-cat="used">
+      <div class="bike-img-wrap">
+        <span class="bike-badge used" data-en="Used" data-bn="পুরাতন">Used</span>
+        <img src="https://admin.sawaribd.com/storage/product_image/8PoyiQ5499hEAkQ7USOUFXgxkG8ZHSrru49qX1xT.jpg" alt="Suzuki Gixxer" loading="lazy">
+        <div class="sold-overlay">
+          <div class="sold-text">SOLD</div>
+        </div>
+      </div>
+      <div class="bike-info">
+        <div class="bike-brand">Suzuki</div>
+        <div class="bike-name">Gixxer SF 150</div>
+        <div class="bike-specs">
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6v6l4 2"/></svg>
+            150cc
+          </span>
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2021
+          </span>
+        </div>
+        <div class="bike-price" style="color:var(--gray-mid)">
+          <span class="price-val" data-en="SOLD" data-bn="বিক্রিত">SOLD</span>
+        </div>
+        <div class="bike-cta" style="opacity:0.45;pointer-events:none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <span data-en="Not Available" data-bn="পাওয়া যাচ্ছে না">Not Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="bike-card" data-cat="used">
+      <div class="bike-img-wrap">
+        <span class="bike-badge used" data-en="Used" data-bn="পুরাতন">Used</span>
+        <img src="https://admin.sawaribd.com/storage/product_image/k0y8gBoKDzqzGS0N87l01GZxnIa65ichfp8vPTX6.png" alt="TVS Apache" loading="lazy">
+      </div>
+      <div class="bike-info">
+        <div class="bike-brand">TVS</div>
+        <div class="bike-name">Apache RTR 160 4V</div>
+        <div class="bike-specs">
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6v6l4 2"/></svg>
+            160cc
+          </span>
+          <span class="bike-spec">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2023
+          </span>
+        </div>
+        <div class="bike-price">
+          <span class="price-val" data-en="BDT 1,65,000" data-bn="৳ 1,65,000">৳ 1,65,000</span>
+          <span class="price-note" data-en="negotiable" data-bn="দরযোগ্য">negotiable</span>
+        </div>
+        <a href="https://wa.me/8801866164188?text=I'm interested in TVS Apache RTR 160 4V" target="_blank" class="bike-cta">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-en="Enquire" data-bn="জিজ্ঞেস করুন">Enquire</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="listings-cta-wrap">
+    <a href="https://wa.me/8801866164188?text=Please send me your full bike inventory" target="_blank" class="listings-cta">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span data-en="See Full Inventory on WhatsApp" data-bn="হোয়াটসঅ্যাপে পুরো তালিকা দেখুন">See Full Inventory on WhatsApp</span>
+    </a>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands reveal">
+  <p class="brands-label" data-en="Brands We Deal With" data-bn="আমরা যে ব্র্যান্ড নিয়ে কাজ করি">Brands We Deal With</p>
+  <div class="brands-track">
+    <span class="brand-pill">YAMAHA</span><span class="brand-pill">HONDA</span>
+    <span class="brand-pill">SUZUKI</span><span class="brand-pill">BAJAJ</span>
+    <span class="brand-pill">TVS</span><span class="brand-pill">HERO</span>
+    <span class="brand-pill">RUNNER</span><span class="brand-pill">LIFAN</span>
+    <span class="brand-pill">YAMAHA</span><span class="brand-pill">HONDA</span>
+    <span class="brand-pill">SUZUKI</span><span class="brand-pill">BAJAJ</span>
+    <span class="brand-pill">TVS</span><span class="brand-pill">HERO</span>
+    <span class="brand-pill">RUNNER</span><span class="brand-pill">LIFAN</span>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why reveal" id="about">
+  <div class="section-eyebrow" data-en="Why Choose Us" data-bn="কেন আমাদের বেছে নেবেন">Why Choose Us</div>
+  <div class="section-title" data-en="THE GRAND DIFFERENCE" data-bn="গ্র্যান্ড মোটরসের বিশেষত্ব">THE GRAND DIFFERENCE</div>
+  <div class="why-list">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <div class="why-text">
+        <h3 data-en="CBU Condition Only" data-bn="শুধুমাত্র CBU কন্ডিশন">CBU Condition Only</h3>
+        <p data-en="We import and sell only brand new motorbikes in CBU (Completely Built Up) condition — straight from the manufacturer." data-bn="আমরা শুধুমাত্র CBU (Completely Built Up) কন্ডিশনে ব্র্যান্ড নিউ মোটরবাইক আমদানি ও বিক্রি করি — সরাসরি প্রস্তুতকারকের কাছ থেকে।">We import and sell only brand new motorbikes in CBU (Completely Built Up) condition — straight from the manufacturer.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <div class="why-text">
+        <h3 data-en="Premium Brands" data-bn="প্রিমিয়াম ব্র্যান্ড">Premium Brands</h3>
+        <p data-en="We carry the top premium motorcycle brands — ensuring you get the best quality at the best prices." data-bn="আমরা শীর্ষ প্রিমিয়াম মোটরসাইকেল ব্র্যান্ড বহন করি — নিশ্চিত করি যে আপনি সেরা দামে সেরা মান পাচ্ছেন।">We carry the top premium motorcycle brands — ensuring you get the best quality at the best prices.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <div class="why-text">
+        <h3 data-en="Facebook Verified" data-bn="ফেসবুক ভেরিফাইড">Facebook Verified</h3>
+        <p data-en="13K+ followers and a Meta-verified page — your trust is our biggest asset." data-bn="১৩K+ ফলোয়ার ও মেটা যাচাইকৃত পেজ — আপনার বিশ্বাসই আমাদের সবচেয়ে বড় সম্পদ।">13K+ followers and a Meta-verified page — your trust is our biggest asset.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <div class="why-text">
+        <h3 data-en="Always Available" data-bn="সবসময় উপলব্ধ">Always Available</h3>
+        <p data-en="We're available 24/7 via WhatsApp and Messenger to answer all your queries." data-bn="আপনার সকল প্রশ্নের উত্তর দিতে আমরা WhatsApp ও Messenger-এ ২৪/৭ উপলব্ধ।">We're available 24/7 via WhatsApp and Messenger to answer all your queries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust reveal">
+  <div class="section-eyebrow" data-en="Customer Love" data-bn="গ্রাহকদের ভালোবাসা">Customer Love</div>
+  <div class="section-title" style="color:white" data-en="WHAT RIDERS ARE SAYING" data-bn="রাইডাররা কী বলছেন">WHAT RIDERS ARE SAYING</div>
+  <div class="trust-cards">
+    <div class="trust-card">
+      <div class="stars">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="trust-quote" data-en="Got my dream bike through Grand Motors. The process was smooth and the bike was in perfect CBU condition. Highly recommend!" data-bn="গ্র্যান্ড মোটরসের মাধ্যমে আমার স্বপ্নের বাইক পেলাম। পুরো প্রক্রিয়া ছিল সহজ এবং বাইকটি একদম পারফেক্ট CBU কন্ডিশনে ছিল। সবাইকে সুপারিশ করি!">Got my dream bike through Grand Motors. The process was smooth and the bike was in perfect CBU condition. Highly recommend!</div>
+      <div class="trust-author" data-en="— Rakib H., Dhaka" data-bn="— রাকিব হ., ঢাকা">— Rakib H., Dhaka</div>
+    </div>
+    <div class="trust-card">
+      <div class="stars">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="trust-quote" data-en="Best place in Dhaka to buy a premium motorbike. Grand Motors gave me an amazing deal and the after-sales support is excellent." data-bn="ঢাকায় প্রিমিয়াম মোটরবাইক কেনার সেরা জায়গা। গ্র্যান্ড মোটরস আমাকে দারুণ ডিল দিয়েছে এবং বিক্রয়োত্তর সেবাও অসাধারণ।">Best place in Dhaka to buy a premium motorbike. Grand Motors gave me an amazing deal and the after-sales support is excellent.</div>
+      <div class="trust-author" data-en="— Farhan A., Dhaka" data-bn="— ফারহান আ., ঢাকা">— Farhan A., Dhaka</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="section-eyebrow" data-en="Get In Touch" data-bn="যোগাযোগ করুন">Get In Touch</div>
+  <div class="section-title" data-en="CONTACT US" data-bn="যোগাযোগ">CONTACT US</div>
+  <p class="section-body" data-en="Reach us anytime — WhatsApp and Messenger always active." data-bn="যেকোনো সময় আমাদের সাথে যোগাযোগ করুন — WhatsApp ও Messenger সবসময় সক্রিয়।">Reach us anytime — WhatsApp and Messenger always active.</p>
+  <div class="contact-cards">
+    <a href="https://wa.me/8801866164188" target="_blank" class="contact-card primary">
+      <div class="contact-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div>
+        <div class="contact-info-label" data-en="WhatsApp / Call" data-bn="হোয়াটসঅ্যাপ / কল">WhatsApp / Call</div>
+        <div class="contact-info-val">+880 1866-164188</div>
+      </div>
+      <div class="contact-chev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 17 10-10M7 7h10v10"/></svg></div>
+    </a>
+    <a href="tel:+8801866164188" class="contact-card">
+      <div class="contact-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </div>
+      <div>
+        <div class="contact-info-label" data-en="Phone" data-bn="ফোন">Phone</div>
+        <div class="contact-info-val">01866-164188</div>
+      </div>
+      <div class="contact-chev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+    </a>
+    <a href="mailto:grandmotorsbd@gmail.com" class="contact-card">
+      <div class="contact-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div>
+        <div class="contact-info-label" data-en="Email" data-bn="ইমেইল">Email</div>
+        <div class="contact-info-val">grandmotorsbd@gmail.com</div>
+      </div>
+      <div class="contact-chev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+    </a>
+  </div>
+
+  <div class="location-block">
+    <div class="location-map-placeholder">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <div class="location-info">
+      <div class="location-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="location-info-text">
+        <p data-en="Grand Motors" data-bn="গ্র্যান্ড মোটরস">Grand Motors</p>
+        <p data-en="2 No. New Eskaton, Razzak Plaza, Mogbazar, Dhaka 1217" data-bn="২ নং নিউ ইস্কাটন, রাজ্জাক প্লাজা, মগবাজার, ঢাকা ১২১৭">2 No. New Eskaton, Razzak Plaza, Mogbazar, Dhaka 1217</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="socials" style="margin-top:28px">
+    <a href="https://www.facebook.com/GrandMotors" target="_blank" class="social-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook
+    </a>
+    <a href="https://m.me/GrandMotors" target="_blank" class="social-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Messenger
+    </a>
+  </div>
+
+  <div style="margin-top:24px; text-align:center">
+    <div class="always-open-badge">
+      <div class="always-open-dot"></div>
+      <span data-en="Always Open" data-bn="সবসময় খোলা">Always Open</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GRAND <span>MOTORS</span></div>
+  <div class="footer-tagline" data-en="Dhaka's Premier CBU Motorcycle Dealership · Mogbazar, Dhaka" data-bn="ঢাকার সেরা CBU মোটরসাইকেল শোরুম · মগবাজার, ঢাকা">Dhaka's Premier CBU Motorcycle Dealership · Mogbazar, Dhaka</div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy" data-en="© 2025 Grand Motors. All rights reserved. 2 No. New Eskaton, Razzak Plaza, Mogbazar, Dhaka 1217, Bangladesh." data-bn="© 2025 Grand Motors. সর্বস্বত্ব সংরক্ষিত। ২ নং নিউ ইস্কাটন, রাজ্জাক প্লাজা, মগবাজার, ঢাকা ১২১৭, বাংলাদেশ।">© 2025 Grand Motors. All rights reserved. 2 No. New Eskaton, Razzak Plaza, Mogbazar, Dhaka 1217, Bangladesh.</div>
+</footer>
+
+<!-- Floating WhatsApp FAB -->
+<a href="https://wa.me/8801866164188" target="_blank" class="fab" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  function filterBikes(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.bike-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+    const featured = document.querySelector('.bike-card.featured-listing');
+    if (featured && featured.style.display !== 'none') {
+      featured.style.gridColumn = 'span 2';
+    }
+  }
+
+  let currentLang = 'en';
+
+  function applyLang(lang) {
+    document.getElementById('langLabel').textContent = lang === 'bn' ? 'EN' : 'BN';
+    document.body.classList.toggle('lang-bn', lang === 'bn');
+    document.querySelectorAll('[data-en][data-bn]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    const heroTitle = document.getElementById('heroTitle');
+    if (lang === 'en') {
+      heroTitle.innerHTML = 'RIDE<br><em>YOUR</em><br>DREAM.';
+      heroTitle.className = '';
+    } else {
+      heroTitle.innerHTML = 'আপনার<br><em>স্বপ্নকে বাস্তবে</em><br>রূপ দিন।';
+      heroTitle.className = 'bn-hero';
+    }
+    document.documentElement.lang = lang;
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'bn' ? 'en' : 'bn';
+    applyLang(currentLang);
+  }
+
+  applyLang('en');
+</script>
+</body>
+</html>
